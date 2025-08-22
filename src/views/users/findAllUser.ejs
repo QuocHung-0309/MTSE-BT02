@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danh Sách Người Dùng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3B82F6",
+              secondary: "#F59E0B",
+              danger: "#EF4444",
+              bgLight: "#F9FAFB",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Tùy chỉnh thêm nếu cần */
+      .table-container {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .table th {
+        background-color: #1f2937;
+      }
+      .table th, .table td {
+        padding: 12px 15px;
+      }
+      .table td {
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .table tr:hover {
+        background-color: #f3f4f6;
+      }
+    </style>
+  </head>
+  <body class="bg-bgLight min-h-screen py-6">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl font-bold text-gray-800 mb-6">Danh Sách Người Dùng</h1>
+      <!-- Nút thêm người dùng mới -->
+      <div class="mb-6">
+        <a
+          href="/crud"
+          class="inline-block bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition mr-4"
+          >Thêm Người Dùng Mới</a
+        >
+        <a
+          href="/"
+          class="inline-block bg-gray-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-gray-600 transition"
+          >Quay Lại Trang Chủ</a
+        >
+      </div>
+      <div class="table-container bg-white">
+        <table class="w-full border-collapse table">
+          <thead>
+            <tr class="text-white">
+              <th class="text-left text-sm font-semibold">ID</th>
+              <th class="text-left text-sm font-semibold">Email</th>
+              <th class="text-left text-sm font-semibold">Họ</th>
+              <th class="text-left text-sm font-semibold">Tên</th>
+              <th class="text-left text-sm font-semibold">Địa chỉ</th>
+              <th class="text-left text-sm font-semibold">Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% dataTable.forEach(user => { %>
+            <tr>
+              <td class="text-gray-700"><%= user.id %></td>
+              <td class="text-gray-700"><%= user.email %></td>
+              <td class="text-gray-700"><%= user.firstName %></td>
+              <td class="text-gray-700"><%= user.lastName %></td>
+              <td class="text-gray-700"><%= user.address %></td>
+              <td class="flex space-x-4">
+                <a
+                  href="/edit-crud?id=<%= user.id %>"
+                  class="bg-secondary text-white font-medium py-1 px-3 rounded hover:bg-yellow-600 transition"
+                  >Sửa</a
+                >
+                <a
+                  href="/delete-crud?id=<%= user.id %>"
+                  class="bg-danger text-white font-medium py-1 px-3 rounded hover:bg-red-600 transition"
+                  onclick="return confirm('Bạn có chắc muốn xóa người dùng này?')"
+                  >Xóa</a
+                >
+              </td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
